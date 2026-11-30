@@ -1,0 +1,2 @@
+use world;
+table country;

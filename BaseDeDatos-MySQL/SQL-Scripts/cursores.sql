@@ -1,0 +1,35 @@
+DROP DATABASE IF EXISTS test_cursores;
+CREATE DATABASE test_cursores;
+USE test_cursores;
+
+CREATE TABLE t1 (
+	id INT UNSIGNED PRIMARY KEY,
+    data VARCHAR(16)
+);
+
+CREATE TABLE t2 (
+	i INT UNSIGNED 
+);
+
+CREATE TABLE t3 (
+	data VARCHAR(16),
+    i INT UNSIGNED
+);
+
+INSERT INTO t1 VALUES (1, 'A'), (2, 'B');
+INSERT INTO t2 VALUES (10), (20);
+
+DROP PROCEDURE IF EXISTS cursordemo1;
+DELIMITER $$
+CREATE PROCEDURE cursordemo1()
+BEGIN
+	DECLARE a CHAR(16);
+    DECLARE b, c INT;
+    DECLARE cur1 CURSOR FOR 
+		SELECT id, data FROM test_cursores.t1;
+	DECLARE cur1 CURSOR FOR 
+		SELECT i FROM test_cursores.t2;
+	
+
+END $$
+DELIMITER ;
