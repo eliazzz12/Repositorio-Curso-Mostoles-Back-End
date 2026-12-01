@@ -43,7 +43,7 @@ RETURNS INT NO SQL
 BEGIN
 	DECLARE edad INT;
     
-    SET edad = TRUNCATE((DATEDIFF(CURRENT_DATE(), fecha_nacimiento)) / 365 , 0);
+    SET edad = TIMESTAMPDIFF(YEAR, fecha_nacimiento, CURRENT_DATE());
     
     RETURN edad;
 END $$
@@ -64,7 +64,6 @@ BEGIN
 		FETCH c INTO id_, birth_date;
 		
 		IF NOT done THEN    
-			SELECT id_, birth_date, calcular_edad(birth_date);
 			UPDATE alumnos SET edad = calcular_edad(birth_date) WHERE id = id_;
 		END IF;
 	UNTIL done
