@@ -22,7 +22,7 @@ BEGIN
 	REPEAT
 		FETCH c INTO email_;
 		
-		IF NOT done THEN
+		IF NOT done && email_ IS NOT NULL THEN
 			SET lista = CONCAT(lista, ";", email_);
 		END IF;
 	UNTIL done

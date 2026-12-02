@@ -2,19 +2,22 @@
 Escribe las sentencias SQL necesarias para crear una base de datos llamada cursores, una
 tabla llamada alumnos y 4 sentencias de inserción para inicializar la tabla. La tabla alumnos
 está formada por las siguientes columnas:
-● id (entero sin signo y clave primaria)
-● nombre (cadena de caracteres)
-● apellido1 (cadena de caracteres)
-● apellido2 (cadena de caracteres
-● fecha_nacimiento (fecha)
+	● id (entero sin signo y clave primaria)
+	● nombre (cadena de caracteres)
+	● apellido1 (cadena de caracteres)
+	● apellido2 (cadena de caracteres)
+	● fecha_nacimiento (fecha)
+    
 Una vez creada la tabla se decide añadir una nueva columna a la tabla llamada edad que
 será un valor calculado a partir de la columna fecha_nacimiento. Escriba la sentencia SQL
 necesaria para modificar la tabla y añadir la nueva columna.
+
 Escriba una función llamada calcular_edad que reciba una fecha y devuelva el número de
 años que han pasado desde la fecha actual hasta la fecha pasada como parámetro:
-Función: calcular_edad
-Entrada: Fecha
-Salida: Número de años (entero)
+	Función: calcular_edad
+	Entrada: Fecha
+	Salida: Número de años (entero)
+    
 Ahora escriba un procedimiento que permita calcular la edad de todos los alumnmos que ya
 existen en la tabla. Para esto será necesario crear un procedimiento llamado
 actualizar_columna_edad que calcule la edad de cada alumno y actualice la tabla. Este
@@ -31,8 +34,8 @@ CREATE TABLE alumnos (
 );
 INSERT INTO alumnos (id, nombre, apellido1, apellido2, fecha_nacimiento) VALUES 
 	(1, "Elias", "Martin", "Gonzalez", '1996-07-07'),
-	(2, "Lucia", "Gomez", "Perez", '2000-01-01'),
-	(3, "Mario", "Muñoz", "Medina", '2016-12-01'),
+	(2, "Maria", "Martin", "Perez", '2000-01-01'),
+	(3, "Mario", "Martinez", "Perea", '2016-12-01'),
 	(4, "Penelope", "Van Pell", NULL, '1980-04-05');
 
 ALTER TABLE alumnos ADD COLUMN edad INT UNSIGNED;
@@ -41,11 +44,7 @@ DELIMITER $$
 CREATE FUNCTION calcular_edad(fecha_nacimiento DATE)
 RETURNS INT NO SQL
 BEGIN
-	DECLARE edad INT;
-    
-    SET edad = TIMESTAMPDIFF(YEAR, fecha_nacimiento, CURRENT_DATE());
-    
-    RETURN edad;
+    RETURN TIMESTAMPDIFF(YEAR, fecha_nacimiento, CURRENT_DATE());
 END $$
 DELIMITER ;
 

@@ -25,7 +25,7 @@ actualizar_columna_email que actualice la columna email de la tabla alumnos. Est
 procedimiento hará uso del procedimiento crear_email que hemos creado en el paso
 anterior.*/
 USE cursores;
--- ALTER TABLE alumnos ADD COLUMN email VARCHAR(50);
+ALTER TABLE alumnos ADD COLUMN email VARCHAR(50) UNIQUE;
 
 DROP PROCEDURE IF EXISTS crear_email;
 DELIMITER $$
@@ -57,11 +57,12 @@ BEGIN
     DECLARE new_email VARCHAR(50);
     DECLARE c CURSOR FOR SELECT id, nombre, apellido1, apellido2 FROM alumnos;
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+    DECLARE CONTINUE HANDLER FOR SQLSTATE '23000' BEGIN END;
     
     SET dominio = "cursobackend.com";
     
     OPEN c;
-    
+      
 	REPEAT
 		FETCH c INTO id_, nombre_, apellido1_, apellido2_;
 		
