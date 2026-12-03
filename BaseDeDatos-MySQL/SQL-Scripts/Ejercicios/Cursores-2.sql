@@ -7,12 +7,12 @@ nombre, apellido1, apellido2 y dominio, cree una dirección de email y la devuel
 salida.
 Procedimiento: crear_email
 Entrada:
-nombre (cadena de caracteres)
-apellido1 (cadena de caracteres)
-apellido2 (cadena de caracteres)
-dominio (cadena de caracteres)
+	nombre (cadena de caracteres)
+	apellido1 (cadena de caracteres)
+	apellido2 (cadena de caracteres)
+	dominio (cadena de caracteres)
 Salida:
-email (cadena de caracteres)
+	email (cadena de caracteres)
 devuelva una dirección de correo electrónico con el siguiente formato:
 El primer carácter del parámetro nombre.
 Los tres primeros caracteres del parámetro apellido1.
@@ -49,18 +49,16 @@ DELIMITER ;
 
 DROP PROCEDURE IF EXISTS actualizar_columna_email;
 DELIMITER $$
-CREATE PROCEDURE actualizar_columna_email()
+CREATE PROCEDURE actualizar_columna_email(IN dominio VARCHAR(20))
 BEGIN
 	DECLARE done BOOLEAN DEFAULT FALSE;
 	DECLARE id_ INT UNSIGNED;
-    DECLARE nombre_, apellido1_, apellido2_, dominio VARCHAR(20);
+    DECLARE nombre_, apellido1_, apellido2_ VARCHAR(20);
     DECLARE new_email VARCHAR(50);
     DECLARE c CURSOR FOR SELECT id, nombre, apellido1, apellido2 FROM alumnos;
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
     DECLARE CONTINUE HANDLER FOR SQLSTATE '23000' BEGIN END;
-    
-    SET dominio = "cursobackend.com";
-    
+	
     OPEN c;
       
 	REPEAT
@@ -77,5 +75,5 @@ BEGIN
 END $$
 DELIMITER ;
 
-CALL actualizar_columna_email();
+CALL actualizar_columna_email("cursobackend.com");
 TABLE alumnos;

@@ -12,7 +12,7 @@ CREATE PROCEDURE crear_lista_emails_alumnos(OUT lista TEXT)
 BEGIN
 	DECLARE done BOOLEAN DEFAULT FALSE;
     DECLARE email_ VARCHAR(50);
-    DECLARE c CURSOR FOR SELECT email FROM alumnos;
+    DECLARE c CURSOR FOR SELECT email FROM alumnos WHERE email IS NOT NULL;
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
     
     SET lista = "";
@@ -22,7 +22,7 @@ BEGIN
 	REPEAT
 		FETCH c INTO email_;
 		
-		IF NOT done && email_ IS NOT NULL THEN
+		IF NOT done THEN
 			SET lista = CONCAT(lista, ";", email_);
 		END IF;
 	UNTIL done
@@ -33,7 +33,6 @@ BEGIN
     CLOSE c;
 END$$
 DELIMITER ;
-
 
 
 CALL crear_lista_emails_alumnos(@lista_emails);
